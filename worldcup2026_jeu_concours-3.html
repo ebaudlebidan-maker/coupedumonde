@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1a5c2a;--green-l:#2d8c42;--green-p:#e8f5eb;--gold:#b8860b;--gold-l:#f5e04a;--red:#c0392b;--red-p:#fdecea;--bg:#f2f4f2;--white:#fff;--text:#1a1a1a;--muted:#6b7a6b;--border:#d0dbd0;--r:10px;--rl:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px}
+header{background:var(--green);color:#fff;padding:16px 20px 0}
+.hdr{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.hdr h1{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;line-height:1}
+.hdr .sub{font-size:12px;opacity:.7;margin-top:2px}
+.tabs{display:flex;gap:3px}
+.tab{padding:9px 18px;border-radius:7px 7px 0 0;font-size:13px;font-weight:600;cursor:pointer;border:none;background:rgba(255,255,255,.13);color:rgba(255,255,255,.65);transition:.2s;font-family:'DM Sans',sans-serif}
+.tab.active{background:var(--bg);color:var(--green)}
+.wrap{padding:18px;max-width:960px;margin:0 auto}
+.pg{display:none}.pg.on{display:block}
+.card{background:var(--white);border-radius:var(--rl);border:1px solid var(--border);padding:18px;margin-bottom:14px}
+.stitle{font-family:'Bebas Neue',sans-serif;font-size:19px;color:var(--green);letter-spacing:.5px;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fg.t3{grid-template-columns:1fr 1fr 1fr}
+.full{grid-column:1/-1}
+label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px}
+input,select{border:1.5px solid var(--border);border-radius:var(--r);padding:9px 11px;font-size:14px;font-family:inherit;background:var(--white);color:var(--text);width:100%;transition:.2s}
+input:focus,select:focus{outline:none;border-color:var(--green-l)}
+.btn-main{background:var(--green);color:#fff;border:none;border-radius:var(--r);padding:12px;font-size:17px;font-weight:600;cursor:pointer;width:100%;margin-top:14px;font-family:'Bebas Neue',sans-serif;letter-spacing:1px;transition:.2s}
+.btn-main:hover{background:var(--green-l)}
+.day-bar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+.db{padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid var(--border);background:var(--white);cursor:pointer;color:var(--muted);transition:.15s}
+.db:hover,.db.on{background:var(--green);border-color:var(--green);color:#fff}
+.mg{display:flex;flex-direction:column;gap:7px;max-height:340px;overflow-y:auto;padding-right:3px}
+.mrow{border:1.5px solid var(--border);border-radius:var(--r);padding:9px 12px;display:flex;align-items:center;gap:8px;transition:.2s}
+.mrow.picked{border-color:var(--green);background:var(--green-p)}
+.mdl{font-size:11px;color:var(--muted);min-width:60px}
+.mteams{font-size:13px;font-weight:600;flex:1}
+.mgrp{font-size:11px;color:var(--muted)}
+.bts{display:flex;gap:5px;margin-left:auto;flex-shrink:0}
+.bb{padding:4px 9px;border-radius:6px;font-size:11px;font-weight:700;border:1.5px solid var(--border);background:var(--white);cursor:pointer;color:var(--muted);transition:.15s;white-space:nowrap}
+.bb:hover{border-color:var(--green);color:var(--green)}
+.bb.c1,.bb.c2{background:var(--green);border-color:var(--green);color:#fff}
+.bb.cn{background:#555;border-color:#555;color:#fff}
+.cl{display:flex;flex-direction:column;gap:8px}
+.cc{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--green-p);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--green);flex-shrink:0}
+.ci{flex:1;min-width:0}
+.cn2{font-weight:600;font-size:14px}
+.cm{font-size:11px;color:var(--muted);margin-top:1px}
+.cb{font-size:11px;color:var(--green);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbg{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--gold);min-width:32px;text-align:center}
+.delbtn{background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px;padding:3px;flex-shrink:0}
+.rmc{background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);padding:13px 16px;margin-bottom:9px}
+.rmh{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.rmt{font-weight:700;font-size:15px;flex:1}
+.rmd{font-size:11px;color:var(--muted)}
+.rbtns{display:flex;gap:7px;flex-wrap:wrap}
+.rb{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:700;border:1.5px solid var(--border);background:var(--white);cursor:pointer;transition:.15s;color:var(--muted)}
+.rb:hover{border-color:var(--gold);color:var(--gold)}
+.rb.ws{background:var(--gold);border-color:var(--gold);color:#222}
+.rst{font-size:11px;color:var(--green);font-weight:600;margin-top:7px}
+.bdg{display:inline-block;padding:2px 7px;border-radius:99px;font-size:11px;font-weight:700;background:var(--green-p);color:var(--green)}
+.bdgm{background:#fffbe0;color:#a07800}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:20px 0}
+.pp{display:flex;flex-direction:column;align-items:center}
+.pb{width:88px;display:flex;flex-direction:column;align-items:center;padding:8px 6px 6px;border-radius:8px 8px 0 0}
+.p1 .pb{background:var(--gold);height:105px;justify-content:flex-start}
+.p2 .pb{background:#9aa2aa;height:78px;justify-content:flex-start}
+.p3 .pb{background:#b97030;height:58px;justify-content:flex-start}
+.prk{font-family:'Bebas Neue',sans-serif;font-size:24px;color:rgba(0,0,0,.3)}
+.pnm{font-size:11px;font-weight:700;text-align:center;color:rgba(0,0,0,.65);line-height:1.2}
+.ppt{font-family:'Bebas Neue',sans-serif;font-size:20px;color:rgba(0,0,0,.5)}
+.plb{font-size:11px;color:var(--muted);margin-top:3px;font-weight:500}
+table.rt{width:100%;border-collapse:collapse}
+table.rt th{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:7px 10px;border-bottom:2px solid var(--border);text-align:left}
+table.rt td{padding:11px 10px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+table.rt tr:last-child td{border-bottom:none}
+.rn{font-family:'Bebas Neue',sans-serif;font-size:19px;color:var(--muted);width:30px}
+.rpts{font-family:'Bebas Neue',sans-serif;font-size:21px;color:var(--green)}
+.es{text-align:center;padding:36px 18px;color:var(--muted);font-size:14px}
+.es span{font-size:32px;display:block;margin-bottom:8px}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--green);color:#fff;padding:11px 18px;border-radius:9px;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:999;display:none;animation:si .3s ease}
+@keyframes si{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.sync{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);margin-left:auto}
+.dot{width:8px;height:8px;border-radius:50%;background:#aaa;display:inline-block}
+.dot.ok{background:#2d8c42}.dot.err{background:var(--red)}.dot.spin{background:var(--gold);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.phase-hdr{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--green);letter-spacing:.5px;margin:14px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--green-p)}
+.add-match-form{background:var(--green-p);border-radius:var(--r);padding:14px;margin-bottom:14px;border:1.5px solid var(--green-p)}
+.fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.fbar input,.fbar select{max-width:220px}
+.search-i{max-width:240px}
+</style>
+</head>
+<body>
+<header>
+<div class="hdr">
+  <span style="font-size:32px">🏆</span>
+  <div>
+    <h1>Coupe du Monde 2026 – Jeu Concours</h1>
+    <div class="sub">Base partagée entre collègues · Sauvegarde automatique</div>
+  </div>
+  <div class="sync" id="sync-status"><span class="dot spin" id="sdot"></span><span id="stxt">Connexion…</span></div>
+</div>
+<div class="tabs">
+  <button class="tab active" onclick="showPg('inscription')">📝 Inscription</button>
+  <button class="tab" onclick="showPg('resultats')">⚽ Résultats</button>
+  <button class="tab" onclick="showPg('matchs')">📅 Gérer les matchs</button>
+  <button class="tab" onclick="showPg('classement')">🥇 Classement</button>
+</div>
+</header>
+
+<div class="toast" id="toast"></div>
+
+<div class="wrap">
+
+<!-- INSCRIPTION -->
+<div class="pg on" id="pg-inscription">
+<div class="card">
+  <div class="stitle">➕ Nouvelle fiche participant</div>
+  <div class="fg">
+    <div><label>Nom complet *</label><input id="f-nom" placeholder="Marie Dupont" /></div>
+    <div><label>Entreprise</label><input id="f-ent" placeholder="Société ABC" /></div>
+    <div><label>Téléphone *</label><input id="f-tel" type="tel" placeholder="06 12 34 56 78" /></div>
+    <div><label>Email</label><input id="f-mail" type="email" placeholder="marie@example.com" /></div>
+  </div>
+  <div class="stitle" style="margin-top:18px;font-size:16px">⚽ Choisir les matchs et parier</div>
+  <div class="day-bar" id="day-bar-ins"></div>
+  <div class="mg" id="mg-ins"></div>
+  <button class="btn-main" onclick="inscrire()">✅ Valider la fiche et les paris</button>
+</div>
+<div class="stitle">👥 Participants <span class="bdg" id="nb-p">0</span></div>
+<div class="fbar"><input class="search-i" placeholder="Rechercher…" oninput="renderClients()" id="srch" /></div>
+<div class="cl" id="cl-list"><div class="es"><span>📋</span>Aucun participant.</div></div>
+</div>
+
+<!-- RÉSULTATS -->
+<div class="pg" id="pg-resultats">
+<div class="card">
+  <div class="stitle">⚽ Valider les résultats</div>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:12px">Cliquez sur l'équipe gagnante. Les points sont mis à jour pour tous automatiquement.</p>
+  <div class="day-bar" id="day-bar-res"></div>
+  <div id="res-list"></div>
+</div>
+</div>
+
+<!-- GÉRER LES MATCHS -->
+<div class="pg" id="pg-matchs">
+<div class="card">
+  <div class="stitle">📅 Ajouter un match</div>
+  <div class="fg t3">
+    <div><label>Phase</label>
+      <select id="am-phase">
+        <option value="Groupe A">Groupe A</option><option value="Groupe B">Groupe B</option>
+        <option value="Groupe C">Groupe C</option><option value="Groupe D">Groupe D</option>
+        <option value="Groupe E">Groupe E</option><option value="Groupe F">Groupe F</option>
+        <option value="Groupe G">Groupe G</option><option value="Groupe H">Groupe H</option>
+        <option value="Groupe I">Groupe I</option><option value="Groupe J">Groupe J</option>
+        <option value="Groupe K">Groupe K</option><option value="Groupe L">Groupe L</option>
+        <option value="16e de finale">16e de finale</option>
+        <option value="Huitième de finale">Huitième de finale</option>
+        <option value="Quart de finale">Quart de finale</option>
+        <option value="Demi-finale">Demi-finale</option>
+        <option value="Match 3e place">Match 3e place</option>
+        <option value="Finale">Finale</option>
+      </select>
+    </div>
+    <div><label>Date</label><input id="am-date" type="date" /></div>
+    <div><label>Heure (opt.)</label><input id="am-heure" type="time" placeholder="21:00" /></div>
+    <div><label>Équipe 1 *</label><input id="am-t1" placeholder="France" /></div>
+    <div><label>Équipe 2 *</label><input id="am-t2" placeholder="Espagne" /></div>
+    <div><label>Stade (opt.)</label><input id="am-stade" placeholder="MetLife Stadium" /></div>
+  </div>
+  <button class="btn-main" onclick="addMatch()">➕ Ajouter ce match</button>
+</div>
+
+<div id="matches-by-phase"></div>
+</div>
+
+<!-- CLASSEMENT -->
+<div class="pg" id="pg-classement">
+<div id="podium-z"></div>
+<div class="card">
+  <div class="stitle">📊 Classement général</div>
+  <div id="rank-list"></div>
+</div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ============================================================
+// DONNÉES INITIALES
+// ============================================================
+const INIT_MATCHES = [
+  {id:1,date:"2026-06-11",phase:"Groupe A",t1:"Mexique",t2:"Afrique du Sud",stade:"Azteca, Mexico"},
+  {id:2,date:"2026-06-11",phase:"Groupe A",t1:"Rép. de Corée",t2:"Tchéquie",stade:"Guadalajara"},
+  {id:3,date:"2026-06-12",phase:"Groupe B",t1:"Canada",t2:"Bosnie-Herzégovine",stade:"Toronto"},
+  {id:4,date:"2026-06-12",phase:"Groupe B",t1:"Qatar",t2:"Suisse",stade:""},
+  {id:5,date:"2026-06-13",phase:"Groupe C",t1:"Espagne",t2:"Thaïlande",stade:""},
+  {id:6,date:"2026-06-13",phase:"Groupe D",t1:"États-Unis",t2:"Paraguay",stade:"Los Angeles"},
+  {id:7,date:"2026-06-14",phase:"Groupe C",t1:"Brésil",t2:"Curaçao",stade:""},
+  {id:8,date:"2026-06-14",phase:"Groupe D",t1:"Uruguay",t2:"Iraq",stade:""},
+  {id:9,date:"2026-06-15",phase:"Groupe E",t1:"Allemagne",t2:"Arabie Saoudite",stade:""},
+  {id:10,date:"2026-06-15",phase:"Groupe G",t1:"Angleterre",t2:"Serbie",stade:""},
+  {id:11,date:"2026-06-16",phase:"Groupe F",t1:"Maroc",t2:"Turquie",stade:""},
+  {id:12,date:"2026-06-16",phase:"Groupe I",t1:"France",t2:"Sénégal",stade:"New York"},
+  {id:13,date:"2026-06-17",phase:"Groupe H",t1:"Portugal",t2:"Algérie",stade:""},
+  {id:14,date:"2026-06-17",phase:"Groupe K",t1:"Colombie",t2:"RD Congo",stade:""},
+  {id:15,date:"2026-06-18",phase:"Groupe B",t1:"Canada",t2:"Qatar",stade:""},
+  {id:16,date:"2026-06-18",phase:"Groupe L",t1:"Croatie",t2:"Ghana",stade:"Philadelphia"},
+  {id:17,date:"2026-06-19",phase:"Groupe A",t1:"Mexique",t2:"Tchéquie",stade:""},
+  {id:18,date:"2026-06-19",phase:"Groupe D",t1:"États-Unis",t2:"Iraq",stade:""},
+  {id:19,date:"2026-06-20",phase:"Groupe F",t1:"Japon",t2:"Tunisie",stade:"Monterrey"},
+  {id:20,date:"2026-06-20",phase:"Groupe F",t1:"Maroc",t2:"Cap-Vert",stade:""},
+  {id:21,date:"2026-06-21",phase:"Groupe G",t1:"Angleterre",t2:"Panama",stade:""},
+  {id:22,date:"2026-06-21",phase:"Groupe H",t1:"Argentine",t2:"Jordanie",stade:""},
+  {id:23,date:"2026-06-22",phase:"Groupe I",t1:"France",t2:"Bolivie",stade:"Philadelphia"},
+  {id:24,date:"2026-06-22",phase:"Groupe J",t1:"Algérie",t2:"Autriche",stade:"Kansas City"},
+  {id:25,date:"2026-06-23",phase:"Groupe K",t1:"Colombie",t2:"Portugal",stade:"Miami"},
+  {id:26,date:"2026-06-23",phase:"Groupe L",t1:"Panama",t2:"Angleterre",stade:"New York"},
+  {id:27,date:"2026-06-24",phase:"Groupe A",t1:"Afrique du Sud",t2:"Tchéquie",stade:""},
+  {id:28,date:"2026-06-24",phase:"Groupe B",t1:"Bosnie-Herzégovine",t2:"Suisse",stade:""},
+  {id:29,date:"2026-06-25",phase:"Groupe C",t1:"Espagne",t2:"Brésil",stade:""},
+  {id:30,date:"2026-06-25",phase:"Groupe D",t1:"États-Unis",t2:"Uruguay",stade:""},
+  {id:31,date:"2026-06-26",phase:"Groupe I",t1:"France",t2:"Norvège",stade:"Boston"},
+  {id:32,date:"2026-06-26",phase:"Groupe E",t1:"Allemagne",t2:"Japon",stade:""},
+  {id:33,date:"2026-06-27",phase:"Groupe G",t1:"Serbie",t2:"Panama",stade:""},
+  {id:34,date:"2026-06-27",phase:"Groupe H",t1:"Argentine",t2:"Algérie",stade:""},
+  {id:35,date:"2026-06-28",phase:"Groupe K",t1:"Portugal",t2:"RD Congo",stade:""},
+  {id:36,date:"2026-06-28",phase:"Groupe L",t1:"Ghana",t2:"Panama",stade:""},
+];
+
+// ============================================================
+// ÉTAT LOCAL
+// ============================================================
+let DB = {participants:[], matches:[], results:{}};
+let currentBets = {};
+let activeDayIns = 'all';
+let activeDayRes = 'all';
+let loaded = false;
+
+// ============================================================
+// STOCKAGE PARTAGÉ — JSONBin.io
+// ============================================================
+const JSONBIN_ID  = '6a17d39b21f9ee59d293f736';
+const JSONBIN_KEY = '$2a$10$xfIQPqAmxwCMwpwuttgMzujzulpAqxtytWAA.BTJeETj2xVWCOMwy';
+const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_ID}`;
+
+async function dbLoad(){
+  setSync('spin','Chargement…');
+  try {
+    const r = await fetch(JSONBIN_URL+'/latest', {
+      headers: { 'X-Access-Key': JSONBIN_KEY }
+    });
+    if(!r.ok) throw new Error('fetch failed');
+    const data = await r.json();
+    const parsed = data.record;
+    DB.participants = parsed.participants || [];
+    DB.matches = parsed.matches && parsed.matches.length ? parsed.matches : INIT_MATCHES;
+    DB.results = parsed.results || {};
+    loaded = true;
+    setSync('ok','Synchronisé');
+    renderAll();
+  } catch(e){
+    DB.matches = INIT_MATCHES;
+    loaded = true;
+    setSync('err','Hors ligne – données locales');
+    renderAll();
+  }
+}
+
+async function dbSave(){
+  setSync('spin','Sauvegarde…');
+  try {
+    const r = await fetch(JSONBIN_URL, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Access-Key': JSONBIN_KEY
+      },
+      body: JSON.stringify(DB)
+    });
+    if(!r.ok) throw new Error('save failed');
+    setSync('ok','Synchronisé');
+  } catch(e){
+    setSync('err','Erreur sauvegarde');
+  }
+}
+
+function setSync(state, txt){
+  document.getElementById('sdot').className = 'dot '+state;
+  document.getElementById('stxt').textContent = txt;
+}
+
+// Auto-refresh toutes les 15s
+setInterval(async()=>{
+  if(!loaded) return;
+  try {
+    const r = await fetch(JSONBIN_URL+'/latest', {
+      headers: { 'X-Access-Key': JSONBIN_KEY }
+    });
+    if(!r.ok) return;
+    const data = await r.json();
+    const parsed = data.record;
+    DB.participants = parsed.participants || DB.participants;
+    if(parsed.matches && parsed.matches.length) DB.matches = parsed.matches;
+    DB.results = parsed.results || DB.results;
+    renderAll();
+  } catch(e){}
+}, 15000);
+
+// ============================================================
+// HELPERS
+// ============================================================
+function fmtDate(d){
+  if(!d) return '';
+  const [y,m,day] = d.split('-');
+  const months = ['','jan','fév','mars','avr','mai','juin','juil','août','sep','oct','nov','déc'];
+  return parseInt(day)+' '+months[parseInt(m)];
+}
+
+function getUniqueDays(source){
+  const seen = new Set(), days = [];
+  source.forEach(m=>{ if(!seen.has(m.date)){seen.add(m.date);days.push(m.date);} });
+  return days.sort();
+}
+
+function getScore(p){
+  let pts=0,correct=0,total=p.bets.length;
+  p.bets.forEach(b=>{
+    const res = DB.results[b.matchId];
+    if(res && res===b.choice) {pts++;correct++;}
+  });
+  return {pts,correct,total};
+}
+
+function toast(msg,err){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.style.background=err?'var(--red)':'var(--green)';
+  t.style.display='block'; clearTimeout(window._tt);
+  window._tt=setTimeout(()=>t.style.display='none',3200);
+}
+
+function showPg(name){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pg-'+name).classList.add('on');
+  const idx=['inscription','resultats','matchs','classement'].indexOf(name);
+  document.querySelectorAll('.tab')[idx].classList.add('active');
+  if(name==='classement') renderClassement();
+  if(name==='resultats') renderResults();
+  if(name==='matchs') renderMatchsAdmin();
+}
+
+function renderAll(){
+  renderDayBars();
+  renderMatchesBetting();
+  renderClients();
+  renderResults();
+  renderMatchsAdmin();
+}
+
+// ============================================================
+// FILTRES PAR JOUR
+// ============================================================
+function renderDayBars(){
+  buildBar('day-bar-ins', activeDayIns, 'setDayIns');
+  buildBar('day-bar-res', activeDayRes, 'setDayRes');
+}
+
+function buildBar(id, active, fn){
+  const el = document.getElementById(id);
+  if(!el) return;
+  const days = getUniqueDays(DB.matches);
+  let h = `<button class="db ${active==='all'?'on':''}" onclick="${fn}('all')">Tous</button>`;
+  days.forEach(d=>{ h+=`<button class="db ${active===d?'on':''}" onclick="${fn}('${d}')">${fmtDate(d)}</button>`; });
+  el.innerHTML = h;
+}
+
+function setDayIns(d){ activeDayIns=d; renderDayBars(); renderMatchesBetting(); }
+function setDayRes(d){ activeDayRes=d; renderDayBars(); renderResults(); }
+
+// ============================================================
+// INSCRIPTION
+// ============================================================
+function renderMatchesBetting(){
+  const filtered = activeDayIns==='all' ? DB.matches : DB.matches.filter(m=>m.date===activeDayIns);
+  const grid = document.getElementById('mg-ins');
+  if(!filtered.length){grid.innerHTML='<div style="color:var(--muted);font-size:13px;padding:10px">Aucun match pour ce jour.</div>';return;}
+  // group by phase
+  const phases = {};
+  filtered.forEach(m=>{ (phases[m.phase]=phases[m.phase]||[]).push(m); });
+  let h = '';
+  Object.entries(phases).forEach(([ph,ms])=>{
+    h += `<div class="phase-hdr">${ph}</div>`;
+    ms.forEach(m=>{
+      const bet = currentBets[m.id];
+      h += `<div class="mrow ${bet?'picked':''}" id="mr-${m.id}">
+        <span class="mdl">${fmtDate(m.date)}</span>
+        <span class="mteams">${m.t1} <span style="color:var(--muted);font-weight:400">vs</span> ${m.t2}</span>
+        ${m.stade?`<span class="mgrp" style="font-size:10px">${m.stade}</span>`:''}
+        <div class="bts">
+          <button class="bb ${bet==='t1'?'c1':''}" onclick="setBet(${m.id},'t1');event.stopPropagation()">${m.t1.split(' ')[0]}</button>
+          <button class="bb ${bet==='nul'?'cn':''}" onclick="setBet(${m.id},'nul');event.stopPropagation()">Nul</button>
+          <button class="bb ${bet==='t2'?'c2':''}" onclick="setBet(${m.id},'t2');event.stopPropagation()">${m.t2.split(' ')[0]}</button>
+        </div>
+      </div>`;
+    });
+  });
+  grid.innerHTML = h;
+}
+
+function setBet(mid, choice){
+  if(currentBets[mid]===choice) delete currentBets[mid]; else currentBets[mid]=choice;
+  renderMatchesBetting();
+}
+
+function inscrire(){
+  const nom=document.getElementById('f-nom').value.trim();
+  const ent=document.getElementById('f-ent').value.trim();
+  const tel=document.getElementById('f-tel').value.trim();
+  const mail=document.getElementById('f-mail').value.trim();
+  if(!nom){toast('⚠️ Nom obligatoire',true);return;}
+  if(!tel){toast('⚠️ Téléphone obligatoire',true);return;}
+  const betKeys=Object.keys(currentBets);
+  if(!betKeys.length){toast('⚠️ Choisissez au moins un pari',true);return;}
+  const bets=betKeys.map(id=>{
+    const mid=parseInt(id);
+    const m=DB.matches.find(x=>x.id===mid);
+    return {matchId:mid, choice:currentBets[id],
+      teamName: currentBets[id]==='nul'?'Nul':currentBets[id]==='t1'?m.t1:m.t2};
+  });
+  DB.participants.push({id:Date.now(),nom,ent,tel,mail,bets,at:new Date().toISOString()});
+  dbSave();
+  currentBets={};
+  ['f-nom','f-ent','f-tel','f-mail'].forEach(id=>document.getElementById(id).value='');
+  renderMatchesBetting();
+  renderClients();
+  toast('✅ '+nom+' inscrit avec '+bets.length+' pari(s) !');
+}
+
+// ============================================================
+// CLIENTS
+// ============================================================
+function renderClients(){
+  const srch=(document.getElementById('srch')||{}).value||'';
+  const q=srch.toLowerCase();
+  let list=DB.participants.filter(p=>p.nom.toLowerCase().includes(q)||(p.ent||'').toLowerCase().includes(q));
+  document.getElementById('nb-p').textContent=DB.participants.length;
+  const el=document.getElementById('cl-list');
+  if(!list.length){el.innerHTML='<div class="es"><span>📋</span>Aucun participant.</div>';return;}
+  list.sort((a,b)=>getScore(b).pts-getScore(a).pts);
+  el.innerHTML=list.map(p=>{
+    const ini=p.nom.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+    const s=getScore(p);
+    const blab=p.bets.map(b=>{
+      const m=DB.matches.find(x=>x.id===b.matchId);
+      return m?`${m.t1} vs ${m.t2} → <b>${b.teamName}</b>`:'';
+    }).join(' | ');
+    return `<div class="cc">
+      <div class="av">${ini}</div>
+      <div class="ci">
+        <div class="cn2">${p.nom}${p.ent?` <span style="font-weight:400;color:var(--muted)">· ${p.ent}</span>`:''}</div>
+        <div class="cm">📞 ${p.tel}${p.mail?' · ✉️ '+p.mail:''}</div>
+        <div class="cb">${blab}</div>
+      </div>
+      <div class="sbg">${s.pts} pt${s.pts>1?'s':''}</div>
+      <button class="delbtn" onclick="delP(${p.id})" title="Supprimer">🗑</button>
+    </div>`;
+  }).join('');
+}
+
+function delP(id){
+  if(!confirm('Supprimer ce participant ?')) return;
+  DB.participants=DB.participants.filter(p=>p.id!==id);
+  dbSave(); renderClients(); toast('Participant supprimé');
+}
+
+// ============================================================
+// RÉSULTATS
+// ============================================================
+function renderResults(){
+  const filtered=activeDayRes==='all'?DB.matches:DB.matches.filter(m=>m.date===activeDayRes);
+  const el=document.getElementById('res-list');
+  if(!filtered.length){el.innerHTML='<div class="es"><span>📅</span>Aucun match.</div>';return;}
+  // group by phase
+  const phases={};
+  filtered.forEach(m=>{ (phases[m.phase]=phases[m.phase]||[]).push(m); });
+  let h='';
+  Object.entries(phases).forEach(([ph,ms])=>{
+    h+=`<div class="phase-hdr">${ph}</div>`;
+    ms.forEach(m=>{
+      const res=DB.results[m.id];
+      const nb=DB.participants.reduce((a,p)=>a+(p.bets.find(b=>b.matchId===m.id)?1:0),0);
+      const wins=res?DB.participants.filter(p=>p.bets.find(b=>b.matchId===m.id&&b.choice===res)).length:0;
+      h+=`<div class="rmc">
+        <div class="rmh">
+          <div><div class="rmt">${m.t1} vs ${m.t2}</div>
+          <div class="rmd">${fmtDate(m.date)} · ${m.phase}${m.stade?' · '+m.stade:''} · <span class="bdg bdgm">${nb} pari${nb>1?'s':''}</span></div></div>
+        </div>
+        <div class="rbtns">
+          <button class="rb ${res==='t1'?'ws':''}" onclick="setRes(${m.id},'t1')">🏆 ${m.t1}</button>
+          <button class="rb ${res==='nul'?'ws':''}" onclick="setRes(${m.id},'nul')">🤝 Nul</button>
+          <button class="rb ${res==='t2'?'ws':''}" onclick="setRes(${m.id},'t2')">🏆 ${m.t2}</button>
+          ${res?`<button class="rb" onclick="setRes(${m.id},null)" style="color:var(--red)">✖ Annuler</button>`:''}
+        </div>
+        ${res?`<div class="rst">✅ Résultat validé · ${wins} gagnant${wins>1?'s':''} / ${nb} participant${nb>1?'s':''}</div>`:''}
+      </div>`;
+    });
+  });
+  el.innerHTML=h;
+}
+
+function setRes(mid, res){
+  if(res===null) delete DB.results[mid]; else DB.results[mid]=res;
+  dbSave(); renderResults(); renderClients();
+  if(res) toast('✅ Résultat enregistré !');
+}
+
+// ============================================================
+// ADMIN MATCHS
+// ============================================================
+function addMatch(){
+  const phase=document.getElementById('am-phase').value;
+  const date=document.getElementById('am-date').value;
+  const heure=document.getElementById('am-heure').value;
+  const t1=document.getElementById('am-t1').value.trim();
+  const t2=document.getElementById('am-t2').value.trim();
+  const stade=document.getElementById('am-stade').value.trim();
+  if(!date||!t1||!t2){toast('⚠️ Date, équipe 1 et équipe 2 obligatoires',true);return;}
+  const newId=Math.max(0,...DB.matches.map(m=>m.id))+1;
+  DB.matches.push({id:newId,date,heure:heure||'',phase,t1,t2,stade:stade||''});
+  DB.matches.sort((a,b)=>a.date.localeCompare(b.date));
+  dbSave();
+  ['am-t1','am-t2','am-stade','am-heure'].forEach(id=>document.getElementById(id).value='');
+  renderMatchsAdmin(); renderDayBars(); renderMatchesBetting(); renderResults();
+  toast('✅ Match ajouté !');
+}
+
+function delMatch(id){
+  if(!confirm('Supprimer ce match ? Les paris associés resteront en base.')) return;
+  DB.matches=DB.matches.filter(m=>m.id!==id);
+  delete DB.results[id];
+  dbSave(); renderMatchsAdmin(); renderDayBars(); renderMatchesBetting(); renderResults();
+  toast('Match supprimé');
+}
+
+const PHASE_ORDER=['Groupe A','Groupe B','Groupe C','Groupe D','Groupe E','Groupe F','Groupe G','Groupe H','Groupe I','Groupe J','Groupe K','Groupe L','16e de finale','Huitième de finale','Quart de finale','Demi-finale','Match 3e place','Finale'];
+
+function renderMatchsAdmin(){
+  const el=document.getElementById('matches-by-phase');
+  if(!DB.matches.length){el.innerHTML='<div class="es"><span>📅</span>Aucun match.</div>';return;}
+  const phases={};
+  DB.matches.forEach(m=>{ (phases[m.phase]=phases[m.phase]||[]).push(m); });
+  // sort phases
+  const sortedPhases=Object.keys(phases).sort((a,b)=>{
+    const ia=PHASE_ORDER.indexOf(a),ib=PHASE_ORDER.indexOf(b);
+    return (ia===-1?99:ia)-(ib===-1?99:ib);
+  });
+  let h='';
+  sortedPhases.forEach(ph=>{
+    h+=`<div class="card"><div class="stitle" style="font-size:16px">${ph}</div>`;
+    phases[ph].forEach(m=>{
+      const res=DB.results[m.id];
+      const nb=DB.participants.reduce((a,p)=>a+(p.bets.find(b=>b.matchId===m.id)?1:0),0);
+      h+=`<div class="rmc" style="display:flex;align-items:center;gap:10px">
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:14px">${m.t1} vs ${m.t2}</div>
+          <div style="font-size:11px;color:var(--muted)">${fmtDate(m.date)}${m.heure?' · '+m.heure:''}${m.stade?' · '+m.stade:''}</div>
+          ${res?`<div style="font-size:11px;color:var(--green);font-weight:600">✅ Résultat: ${res==='nul'?'Nul':res==='t1'?m.t1:m.t2}</div>`:'<div style="font-size:11px;color:var(--muted)">En attente de résultat</div>'}
+        </div>
+        <span class="bdg bdgm">${nb} paris</span>
+        <button class="delbtn" onclick="delMatch(${m.id})" title="Supprimer">🗑</button>
+      </div>`;
+    });
+    h+='</div>';
+  });
+  el.innerHTML=h;
+}
+
+// ============================================================
+// CLASSEMENT
+// ============================================================
+function renderClassement(){
+  const ranked=DB.participants.map(p=>{const s=getScore(p);return{...p,...s};})
+    .sort((a,b)=>b.pts-a.pts||b.correct-a.correct);
+  const pz=document.getElementById('podium-z');
+  const rl=document.getElementById('rank-list');
+  if(!ranked.length){
+    pz.innerHTML=''; rl.innerHTML='<div class="es"><span>👥</span>Aucun participant.</div>';return;
+  }
+  const top=ranked.slice(0,3);
+  const ord=top.length===3?[top[1],top[0],top[2]]:top.length===2?[top[0],top[1]]:[top[0]];
+  const ri=top.length===3?[1,0,2]:top.length===2?[0,1]:[0];
+  const med=['🥇','🥈','🥉'];
+  pz.innerHTML=`<div class="card" style="margin-bottom:14px">
+    <div class="stitle">🏆 Podium</div>
+    <div class="podium">
+      ${ord.map((p,i)=>`<div class="pp p${ri[i]+1}">
+        <div class="pb"><div class="prk">${ri[i]+1}</div><div class="pnm">${p.nom.split(' ')[0]}</div><div class="ppt">${p.pts}</div></div>
+        <div class="plb">${med[ri[i]]}</div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+  rl.innerHTML=`<table class="rt">
+    <thead><tr><th>#</th><th>Participant</th><th>Contact</th><th>Paris corrects</th><th>Pts</th></tr></thead>
+    <tbody>${ranked.map((p,i)=>{
+      const ini=p.nom.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+      const m=i===0?'🥇':i===1?'🥈':i===2?'🥉':'';
+      return `<tr>
+        <td class="rn">${m||i+1}</td>
+        <td><div style="display:flex;align-items:center;gap:9px">
+          <div class="av" style="width:34px;height:34px;font-size:12px">${ini}</div>
+          <div><div style="font-weight:600">${p.nom}</div><div style="font-size:11px;color:var(--muted)">${p.ent||''}</div></div>
+        </div></td>
+        <td style="font-size:12px;color:var(--muted)">📞 ${p.tel}${p.mail?'<br>✉️ '+p.mail:''}</td>
+        <td><span style="color:var(--green);font-weight:600">${p.correct}</span><span style="color:var(--muted);font-size:12px"> / ${p.total}</span></td>
+        <td class="rpts">${p.pts}</td>
+      </tr>`;
+    }).join('')}</tbody>
+  </table>`;
+}
+
+// ============================================================
+// INIT
+// ============================================================
+dbLoad();
+</script>
+</body>
+</html>
